@@ -1,4 +1,4 @@
-void main() {
+void main() throws IOException {
     // rows range
     int rowsCountMin = 2;
     int rowsCountMax = 7;
@@ -49,10 +49,27 @@ void populateArray(int[][] arr, int rows, int cols) {
 }
 
 // (debugging) print the matrix
-void printMatrix(int[][] arr) {
+void printMatrix(int[][] arr) throws IOException {
     for (int i = 0; i < arr.length; i++) {
         System.out.println(Arrays.toString(arr[i]));
     }
+    writeTableOnAFile(arr);
+}
+
+void writeTableOnAFile(int[][] arr) throws IOException {
+    FileWriter fileWriter = new FileWriter("C:\\Users\\user\\Desktop\\Data Structures and Algorithms\\Data Structures and algorithms\\Exercise1\\src\\output.txt");
+
+    for (int i = 0; i < arr.length; i++) {
+        int [] currentArr = arr[i];
+
+        for (int num : currentArr) {
+            fileWriter.write(String.valueOf(num) + " ");
+        }
+        fileWriter.append("\n");
+    }
+
+
+    fileWriter.close();
 }
 
 
