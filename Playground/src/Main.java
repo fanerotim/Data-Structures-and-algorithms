@@ -68,7 +68,10 @@ void main() {
             // System.out.println(Reader.nextLine());
             // we can also use FileReader to read the file
             FileReader reader = new FileReader(myFile);
-            System.out.println(reader.readAllAsString());
+            // System.out.println(reader.readAllAsString());
+            // or we can use BufferedReader
+            BufferedReader bufferedReader = new BufferedReader(reader);
+            System.out.println(bufferedReader.readLine());
         }
 
     } catch (Exception e) {
