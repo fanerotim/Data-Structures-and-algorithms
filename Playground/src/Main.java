@@ -49,6 +49,7 @@ void main() {
         String textToWrite = scanner.nextLine();
 
         try {
+            // can also use try-with-resources approach to have the writer close itself automatically
             FileWriter writer = new FileWriter("Demofile.txt");
             // We can also use BufferedWriter
             // BufferedWriter writer = new BufferedWriter(fileWriter); //if testing this, rename writer to fileWriter
@@ -72,6 +73,7 @@ void main() {
             // or we can use BufferedReader
             BufferedReader bufferedReader = new BufferedReader(reader);
             System.out.println(bufferedReader.readLine());
+            reader.close();
         }
 
     } catch (Exception e) {
