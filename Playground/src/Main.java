@@ -50,6 +50,8 @@ void main() {
 
         try {
             FileWriter writer = new FileWriter("Demofile.txt");
+            // We can also use BufferedWriter
+            // BufferedWriter writer = new BufferedWriter(fileWriter); //if testing this, rename writer to fileWriter
             writer.write(textToWrite);
             System.out.println("Your message was successfully written to the file.");
             writer.close();
@@ -62,8 +64,11 @@ void main() {
         String shouldRead = scanner.nextLine();
 
         if (shouldRead.equals("yes")) {
-            Scanner Reader = new Scanner(myFile);
-            System.out.println(Reader.nextLine());
+            // Scanner Reader = new Scanner(myFile);
+            // System.out.println(Reader.nextLine());
+            // we can also use FileReader to read the file
+            FileReader reader = new FileReader(myFile);
+            System.out.println(reader.readAllAsString());
         }
 
     } catch (Exception e) {
