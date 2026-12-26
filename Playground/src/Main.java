@@ -75,6 +75,14 @@ void main() {
             System.out.println(bufferedReader.readLine());
             reader.close();
         }
+        // for testing purposes redirect System.out stream to a PrintStream, then open and write into a new file
+        PrintStream out = new PrintStream("output.txt");
+        System.setOut(out);
+        System.out.println("This final console message will be saved into a txt file (for demo/test purposes)");
+        // make sure all data is flushed and written to output.txt
+        System.out.close();
+        // close stream
+        out.close();
 
     } catch (Exception e) {
         System.out.println(e.getMessage());
